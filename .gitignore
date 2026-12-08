@@ -1,0 +1,26 @@
+# CMake build trees (one per preset)
+build/
+
+# Copied here by CMake Tools for clangd
+/compile_commands.json
+
+# The kernel tree from make_kbuild.sh
+kbuild/
+
+# kbuild output in driver/
+driver/*.o
+driver/*.ko
+driver/*.mod
+driver/*.mod.c
+driver/.*.cmd
+driver/.module-common.o
+driver/modules.order
+driver/Module.symvers
+driver/compile_commands.json
+
+# clangd index
+.cache/
+
+# Editors / OS
+.DS_Store
+*.swp

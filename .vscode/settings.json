@@ -1,0 +1,74 @@
+{
+  // ---- clangd: completion, diagnostics, clang-tidy, formatting --------------
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--header-insertion=iwyu",
+    "--completion-style=detailed",
+    "--function-arg-placeholders=true"
+  ],
+  // Used until compile_commands.json exists (before the first configure), so
+  // files still parse as C23 instead of the compiler's default C17.
+  "clangd.fallbackFlags": ["-std=gnu23", "-D_GNU_SOURCE"],
+  // The Microsoft C/C++ extension is only here for its GDB debugger. Turn its
+  // IntelliSense off so clangd is the only source of completions and errors.
+  "C_Cpp.intelliSenseEngine": "disabled",
+
+  // Treat .h files as C, not C++.
+  "files.associations": {
+    "*.h": "c"
+  },
+  // Kernel style (.clang-format): indent with real tabs, shown 8 wide.
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": false,
+    "editor.tabSize": 8,
+    "editor.detectIndentation": false,
+    "editor.rulers": [80]
+  },
+
+  // ---- CMake Tools ----------------------------------------------------------
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  // After each configure, copy the active preset's compile_commands.json to the
+  // project root, where clangd looks for it.
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  // Use GDB for the Debug button in the CMake status bar / side panel, instead
+  // of letting CMake Tools guess the debugger from the compiler.
+  "cmake.debugConfig": {
+    "type": "cppdbg",
+    "MIMode": "gdb",
+    "miDebuggerPath": "gdb",
+    "cwd": "${workspaceFolder}",
+    "setupCommands": [
+      { "description": "Pretty-print values", "text": "-enable-pretty-printing", "ignoreFailures": true }
+    ]
+  },
+
+  // ---- Editor housekeeping --------------------------------------------------
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  // kbuild/ is a whole kernel tree: don't watch or search it. Go to
+  // Definition (F12) still opens kernel headers.
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/.cache/**": true,
+    "**/kbuild/**": true
+  },
+  "search.exclude": {
+    "build/": true,
+    ".cache/": true,
+    "kbuild/": true
+  },
+  // Hide kbuild's output in driver/ (the .ko stays visible).
+  "files.exclude": {
+    "driver/**/*.o": true,
+    "driver/**/.*.cmd": true,
+    "driver/*.mod": true,
+    "driver/*.mod.c": true,
+    "driver/.module-common.o": true,
+    "driver/modules.order": true,
+    "driver/Module.symvers": true
+  }
+}

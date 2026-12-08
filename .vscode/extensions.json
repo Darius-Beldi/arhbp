@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "llvm-vs-code-extensions.vscode-clangd",
+    "ms-vscode.cmake-tools",
+    // Used only as the GDB debugger front-end. Its IntelliSense is turned off
+    // in settings.json so it doesn't fight clangd.
+    "ms-vscode.cpptools"
+  ]
+}

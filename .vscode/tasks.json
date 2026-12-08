@@ -1,0 +1,58 @@
+{
+  // Command-line equivalents of the CMake Tools buttons. They always use the
+  // "debug" preset, so they also work without CMake Tools.
+  //   Ctrl/Cmd+Shift+B           -> build
+  //   Terminal > Run Task...     -> any task below
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure",
+      "type": "shell",
+      "command": "cmake --preset debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "cmake --build --preset debug",
+      "dependsOn": "configure",
+      "group": { "kind": "build", "isDefault": true },
+      // User-space errors come with absolute paths; kbuild gives the
+      // driver's relative to driver/.
+      "problemMatcher": { "base": "$gcc", "fileLocation": ["autoDetect", "${workspaceFolder}/driver"] }
+    },
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/debug/app",
+      "dependsOn": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "load driver",
+      "type": "shell",
+      "command": "make -C driver load",
+      "dependsOn": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "unload driver",
+      "type": "shell",
+      "command": "make -C driver unload",
+      "problemMatcher": []
+    },
+    {
+      "label": "kernel log",
+      "type": "shell",
+      "command": "sudo dmesg --follow",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "clean",
+      "type": "shell",
+      "command": "cmake --build --preset debug --target clean && make -C driver clean",
+      "problemMatcher": []
+    }
+  ]
+}
